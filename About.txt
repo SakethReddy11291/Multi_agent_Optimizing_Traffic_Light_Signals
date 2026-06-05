@@ -1,0 +1,72 @@
+What is this project?
+This project is based on a research paper published in IEEE Access (a scientific journal) in 2025. The paper is about using Artificial Intelligence to control traffic lights in a city — specifically in Florence, Italy.
+
+The Problem
+Imagine a busy city intersection. Traffic lights switch green/red on a fixed timer — 30 seconds green, 30 seconds red — no matter what. At 3am with no cars? Still waits 30 seconds. During rush hour with 500 cars backed up? Same 30 seconds.
+This wastes time, wastes fuel, and causes congestion. In Rome alone, people lose 71 hours per year just sitting at red lights.
+
+The Solution — AI that watches and learns
+Instead of a fixed timer, what if the traffic light watched how many cars are waiting and adjusted itself in real time?
+That's what Deep Reinforcement Learning (DRL) does. Think of it like training a dog:
+
+🐕 Dog does something → gets a treat if good, no treat if bad → learns to repeat good behaviour
+
+
+🚦 AI controls a traffic light → measures how long cars wait → gets a "reward" if wait time is low → learns to give green light at the right moment
+
+
+The Three AI Approaches
+The paper tests 3 different AI strategies:
+1. SADRL — Single Agent
+One AI brain controls all 19 traffic lights at once. Like one traffic cop managing the whole city from a control room.
+One brain → watches everything → decides all green times
+✅ Simple
+❌ Gets overwhelmed in heavy traffic
+
+2. MADRL — Multi Agent
+Each traffic light has its own AI brain. 19 lights = 19 agents. They each watch their own intersection and decide independently.
+19 brains → each watches its own corner → each decides its own green time
+✅ Scales well, great in heavy traffic
+❌ Agents don't talk to each other
+
+3. SMART — Real-Time Actuated
+This one reacts to live conditions every second. If a tram is approaching → immediately give it green. If no cars are waiting → shorten the green time. Most responsive.
+Senses live traffic → reacts instantly → best overall performance
+✅ Best results
+❌ Needs more computing power
+
+How the AI Learns (Reinforcement Learning)
+Here's the core loop:
+1. AI observes traffic conditions
+        ↓
+2. AI decides: how long should green be? (e.g. 35 seconds)
+        ↓
+3. Cars flow (or don't)
+        ↓
+4. AI gets a REWARD: negative if cars waited long, 
+                     better reward if cars flowed freely
+        ↓
+5. AI updates itself: "that worked, do more of that"
+        ↓
+     Repeat thousands of times → AI gets smarter
+The reward formula comes from Webster's method — a mathematical formula from 1958 that calculates average delay based on green time, traffic flow, and density.
+
+What the Numbers Mean
+The paper measures Mean Travel Time (MTT) — how long on average it takes a vehicle to travel through the area. Lower = better.
+MethodMTT (normal traffic)VerdictSMART A2,599 seconds🥇 BestMADRL PPO2,855s🥈SADRL DQN2,760sGoodWebster (old way)5,188s❌ Nearly 2× worse
+So the AI cuts travel time nearly in half compared to the old fixed-timer method.
+
+What the Prediction App Does
+The prediction app we built lets you simulate this without needing real traffic sensors or SUMO software. You enter conditions manually and the app predicts what would happen:
+You enter:
+  • How many cars per hour?     → e.g. 700 VPH
+  • How dense is traffic?       → e.g. 0.6 (scale 0–1)
+  • What time of day?           → e.g. 8am (rush hour)
+  • How many trams approaching? → e.g. 2
+  • Traffic load?               → e.g. Heavy ×2
+
+App predicts:
+  • Expected MTT → e.g. 210 seconds
+  • Best algorithm for this situation → e.g. SMART A
+  • Optimal green light time → e.g. 42 seconds
+  • How much better than Webster → e.g. 59% saving
